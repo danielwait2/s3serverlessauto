@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utah Hockey Club - Team Roster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        background: linear-gradient(to bottom, #0a1929 0%, #1a2332 100%);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .main-content {
+        flex: 1;
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          #4a8bb8 0%,
+          #6ba3d1 50%,
+          #4a8bb8 100%
+        );
+        padding: 50px 20px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+        opacity: 0.3;
+      }
+
+      header h1 {
+        font-family: "Oswald", sans-serif;
+        font-size: 64px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1;
+      }
+
+      header p {
+        font-size: 20px;
+        opacity: 0.95;
+        font-weight: 300;
+        letter-spacing: 2px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .stats-bar {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 15px 20px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-family: "Oswald", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      #items-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        padding: 50px 20px;
+        max-width: 1600px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: linear-gradient(145deg, #1a2332 0%, #0f1b2d 100%);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(216, 233, 247, 0.2);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          #d8e9f7 0%,
+          #b8d4e7 50%,
+          #d8e9f7 100%
+        );
+        transform: scaleX(0);
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 16px 40px rgba(216, 233, 247, 0.3),
+          0 0 0 1px rgba(216, 233, 247, 0.4);
+      }
+
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a2332 0%, #0f1b2d 100%);
+      }
+
+      .card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .card:hover .card img {
+        transform: scale(1.1);
+      }
+
+      .jersey-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #6ba3d1 0%, #4a8bb8 100%);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Oswald", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(216, 233, 247, 0.4);
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        z-index: 2;
+      }
+
+      .card-content {
+        padding: 25px;
+        text-align: center;
+      }
+
+      .name {
+        font-family: "Oswald", sans-serif;
+        font-size: 24px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .position-badge {
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(216, 233, 247, 0.2);
+        border: 1px solid rgba(216, 233, 247, 0.4);
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #d8e9f7;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .position-badge.forward {
+        background: rgba(0, 150, 0, 0.2);
+        border-color: rgba(0, 200, 0, 0.4);
+        color: #66ff66;
+      }
+
+      .position-badge.defense {
+        background: rgba(216, 233, 247, 0.2);
+        border-color: rgba(216, 233, 247, 0.4);
+        color: #d8e9f7;
+      }
+
+      .position-badge.goalie {
+        background: rgba(200, 100, 0, 0.2);
+        border-color: rgba(255, 150, 0, 0.4);
+        color: #ffb366;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 100px 20px;
+        color: #d8e9f7;
+        font-size: 24px;
+        font-weight: 300;
+      }
+
+      .loading::after {
+        content: "...";
+        animation: dots 1.5s steps(4, end) infinite;
+      }
+
+      @keyframes dots {
+        0%,
+        20% {
+          content: ".";
+        }
+        40% {
+          content: "..";
+        }
+        60%,
+        100% {
+          content: "...";
+        }
+      }
+
+      .error {
+        text-align: center;
+        padding: 40px 20px;
+        color: #ff6b6b;
+        background: rgba(255, 107, 107, 0.1);
+        margin: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 107, 107, 0.3);
+        font-size: 18px;
+      }
+
+      footer {
+        margin-top: auto;
+        padding: 40px 20px;
+        background: rgba(0, 0, 0, 0.3);
+        text-align: center;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        border-top: 1px solid rgba(216, 233, 247, 0.2);
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 42px;
+        }
+
+        #items-container {
+          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+          gap: 20px;
+          padding: 30px 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <header>
+        <h1>Utah Hockey Club</h1>
+        <p>Team Roster 2025</p>
+        <div class="stats-bar" id="stats-bar" style="display: none">
+          <div class="stat">
+            <span class="stat-number" id="total-players">0</span>
+            <span class="stat-label">Players</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="forwards-count">0</span>
+            <span class="stat-label">Forwards</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="defense-count">0</span>
+            <span class="stat-label">Defense</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="goalies-count">0</span>
+            <span class="stat-label">Goalies</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="loading" class="loading">Loading roster</div>
+      <div id="error" class="error" style="display: none"></div>
+      <div id="items-container"></div>
+    </div>
+
+    <footer>
+      © 2025 Utah Hockey Club | Built on AWS | All Rights Reserved
+    </footer>
+
+    <script>
+      const apiUrl =
+        "https://atzoxgni8i.execute-api.us-east-1.amazonaws.com/mammoths";
+      const s3ImageBase = "https://mammoths-images-lms.s3.amazonaws.com";
+
+      function transformPlayer(apiPlayer) {
+        const fullName = `${apiPlayer.playerFirstName || ""} ${
+          apiPlayer.playerLastName || ""
+        }`.trim();
+        const positionMap = {
+          Forward: "F",
+          Defenseman: "D",
+          Goaltender: "G",
+          Goalie: "G",
+        };
+        const position =
+          positionMap[apiPlayer.position] || apiPlayer.position || "N/A";
+        const imageUrl = `${s3ImageBase}/${apiPlayer.playerLastName}.png`;
+
+        return {
+          name: fullName,
+          position: position,
+          fullPosition: apiPlayer.position || "",
+          number: apiPlayer.jerseyNumber || apiPlayer.player || null,
+          imageUrl: imageUrl,
+        };
+      }
+
+      function getPositionClass(position) {
+        if (position === "F" || position.includes("Forward")) return "forward";
+        if (position === "D" || position.includes("Defenseman"))
+          return "defense";
+        if (
+          position === "G" ||
+          position.includes("Goaltender") ||
+          position.includes("Goalie")
+        )
+          return "goalie";
+        return "";
+      }
+
+      function updateStats(players) {
+        const statsBar = document.getElementById("stats-bar");
+        const totalPlayers = document.getElementById("total-players");
+        const forwardsCount = document.getElementById("forwards-count");
+        const defenseCount = document.getElementById("defense-count");
+        const goaliesCount = document.getElementById("goalies-count");
+
+        const forwards = players.filter(
+          (p) => p.position === "F" || p.fullPosition.includes("Forward")
+        ).length;
+        const defense = players.filter(
+          (p) => p.position === "D" || p.fullPosition.includes("Defenseman")
+        ).length;
+        const goalies = players.filter(
+          (p) =>
+            p.position === "G" ||
+            p.fullPosition.includes("Goaltender") ||
+            p.fullPosition.includes("Goalie")
+        ).length;
+
+        totalPlayers.textContent = players.length;
+        forwardsCount.textContent = forwards;
+        defenseCount.textContent = defense;
+        goaliesCount.textContent = goalies;
+
+        statsBar.style.display = "flex";
+      }
+
+      async function loadItems() {
+        const loading = document.getElementById("loading");
+        const error = document.getElementById("error");
+        const container = document.getElementById("items-container");
+
+        try {
+          // CORS Error Explanation:
+          // If you see "No 'Access-Control-Allow-Origin' header" error, the API Gateway
+          // endpoint needs CORS enabled. The API must return these headers:
+          // - Access-Control-Allow-Origin: * (or specific domain)
+          // - Access-Control-Allow-Methods: GET, OPTIONS
+          // - Access-Control-Allow-Headers: Content-Type
+          //
+          // Also, opening HTML via file:// (origin 'null') can cause issues.
+          // Serve via a local web server instead: python -m http.server 8000
+          const response = await fetch(apiUrl);
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const data = await response.json();
+          const players = data.map(transformPlayer);
+
+          loading.style.display = "none";
+          error.style.display = "none";
+          container.innerHTML = "";
+
+          updateStats(players);
+
+          players.forEach((player) => {
+            const card = document.createElement("div");
+            card.classList.add("card");
+            const positionClass = getPositionClass(player.position);
+
+            card.innerHTML = `
+                    <div class="image-wrapper">
+                        <img src="${player.imageUrl}" alt="${player.name}" 
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'320\'%3E%3Cdefs%3E%3ClinearGradient id=\'grad\' x1=\'0%25\' y1=\'0%25\' x2=\'100%25\' y2=\'100%25\'%3E%3Cstop offset=\'0%25\' style=\'stop-color:%231a2332;stop-opacity:1\' /%3E%3Cstop offset=\'100%25\' style=\'stop-color:%230f1b2d;stop-opacity:1\' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill=\'url(%23grad)\' width=\'300\' height=\'320\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%23d8e9f7\' font-size=\'64\' font-family=\'Arial\'%3E👤%3C/text%3E%3C/svg%3E';">
+                        ${
+                          player.number
+                            ? `<div class="jersey-badge">#${player.number}</div>`
+                            : ""
+                        }
+                    </div>
+                    <div class="card-content">
+                        <div class="name">${player.name}</div>
+                        <div class="position-badge ${positionClass}">${
+              player.position
+            }</div>
+                    </div>
+                `;
+            container.appendChild(card);
+          });
+        } catch (err) {
+          loading.style.display = "none";
+          error.style.display = "block";
+          error.textContent = `Error loading roster: ${err.message}`;
+          console.error("Error loading items:", err);
+        }
+      }
+
+      loadItems();
+    </script>
+  </body>
+</html>
